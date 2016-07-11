@@ -2,7 +2,7 @@ Fat comma has a lot of edge cases which aren't too "edge".
 
 We can limit it to the following deterministic syntax:
 
-```
+```perl
 # quoted key
 'foo' => 'bar'
 
@@ -13,4 +13,13 @@ foo(...) => 'bar'
 +FOO  => 'bar'
 ```
 
-Any call other than these (*including* unquoted key) is not supported.
+Not supported:
+```perl
+# unquoted key
+foo => 'bar';
+
+# implicit subroutine call
+foo
+  => 'bar';
+foo ,= 'bar';
+```
