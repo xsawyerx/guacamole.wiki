@@ -16,7 +16,7 @@ $coderef->();
 $coderef->&*;
 goto $coderef->&*;
 
-# retrieve ref (do not call):
+# by name
 \&subname;
 goto \&subname;
 ```
