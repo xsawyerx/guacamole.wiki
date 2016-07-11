@@ -18,6 +18,7 @@ goto $coderef->&*;
 
 # retrieve ref (do not call):
 \&subname;
+goto \&subname;
 ```
 
 Not supported:
