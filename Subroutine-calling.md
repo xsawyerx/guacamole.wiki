@@ -36,9 +36,11 @@ Not supported:
 
 `return` is a special case which consumed everything until the last closing parenthesis:
 
-`foo(1, return(2, 3), 4);` returns `(2, 3, 4)`.
+```perl
+foo(1, return(2, 3), 4); # returns (2, 3, 4)
+```
 
-Instead, only allow return as a stand-alone statement with a pair of top-level parenthesis around arguments:
+Instead, only allow `return` as a stand-alone statement with a pair of top-level parenthesis around arguments:
 
 ```perl
 return(1, 2);     # ok
