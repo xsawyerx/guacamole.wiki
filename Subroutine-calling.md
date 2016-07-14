@@ -8,7 +8,7 @@ do( sub { ... } );
 Referencing and dereferencing of subroutines:
 
 ```perl
-# proper array deref and call
+# proper subroutine deref and call
 $coderef->();
 
 # postfix deref:
@@ -29,7 +29,7 @@ Not supported:
 # dynamically call without prototypes (extra confusing)
 &foo();
 
-# double digil deref
+# double sigil deref
 &$coderef;
 &{$coderef}
 ```
