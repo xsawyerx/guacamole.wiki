@@ -10,3 +10,5 @@ Except where it doesn't:
 my $s = "foo";
 $s =~ s#o+#i#;
 ```
+
+This is insane; the tokenizer is usually able to deal with comments!
