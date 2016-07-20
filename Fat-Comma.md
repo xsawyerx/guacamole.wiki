@@ -1,4 +1,4 @@
-Fat comma has a lot of edge cases which aren't too "edge".
+Fat comma has a lot of edge cases which are too "edgy".
 
 We can limit it to the following deterministic syntax:
 
