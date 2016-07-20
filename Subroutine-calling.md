@@ -5,16 +5,6 @@ print("Statement");
 do( sub { ... } );
 ```
 
-FIXME: add prose
-```perl
-Foo::Bar->new(); # not ok, need to look at 'Bar' definition to know
-Foo::Bar::->new(); # ok, always package
-"Foo::Bar"->new(); # ok, always package
-Foo::Bar()->new(); # ok, always subroutine
-+Foo::Bar->new(); # not ok, plus does not help to disambiguate Bar
--Foo::Bar->new(); # not ok, neither does this
-```
-
 Referencing and dereferencing of subroutines:
 
 ```perl
@@ -61,6 +51,32 @@ foo(1, return 2); # not ok
 ```
 
 (`package` keyword is not allowed in expressions, so it seems there is precedent for stand-alone statement operators like this already.)
+
+Method call
+--
+
+Calling a method on a bare word is ambiguous: bare word may represent a subroutine or package.
+
+```perl
+use ExportsFoo;
+Foo->Method; # perl calls sub Foo, then Method on the result
+Bar->Method; # perl calls Method on package Bar.
+```
+
+To make this unambiguous we:
+- require parens after sub calls;
+- require `::` after bare word;
+- accept string as a package name.
+
+```perl
+Foo::Bar->new(); # not ok
+Foo::Bar::->new(); # ok, always package
+"Foo::Bar"->new(); # ok, always package
+Foo::Bar()->new(); # ok, always subroutine
+
++Foo::Bar->new(); # not ok, plus does not help to disambiguate Foo::Bar
+-Foo::Bar->new(); # not ok, neither does minus
+```
 
 What about?
 
