@@ -5,6 +5,16 @@ print("Statement");
 do( sub { ... } );
 ```
 
+FIXME: add prose
+```perl
+Foo::Bar->new(); # not ok, need to look at 'Bar' definition to know
+Foo::Bar::->new(); # ok, always package
+"Foo::Bar"->new(); # ok, always package
+Foo::Bar()->new(); # ok, always subroutine
++Foo::Bar->new(); # not ok, plus does not help to disambiguate Bar
+-Foo::Bar->new(); # not ok, neither does this
+```
+
 Referencing and dereferencing of subroutines:
 
 ```perl
