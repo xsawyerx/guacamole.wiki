@@ -21,7 +21,7 @@ foo => 'bar';
 # implicit subroutine call
 foo
   => 'bar';
-foo ,= 'bar';
+foo ,=> 'bar';
 
 # stringify to "-foo"
 -foo => 'bar'
