@@ -1,1 +1,0 @@
-_split_ should only work with regular expression as first parameter
