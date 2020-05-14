@@ -24,3 +24,4 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 * `_` in file ops is not recognized
 * No stringy `eval`
 * No stringy `split`
+* `given`/`when`/`default` are not supported
