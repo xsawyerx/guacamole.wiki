@@ -4,24 +4,28 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 
 * Every piece of code can only be parsed in one single way - no ambiguity
 * No HEREDOCs
-* No inline POD (for now)
+* No inline POD (at least for now)
 * `use` version numbers only support `v? ( [0-9]{1,3} \. )? ( [0-9]{1,3} \. )? [0-9]{1,3}`
   * No spaces allows in version numbers
-* No nested delimiters in q* functions: `q( () )` will not work
+* No nested delimiters in `q*` functions: `q( () )` or `qw< <...> >` will not work
 * Delimiters for `q*` functions are: `()`, `[]`, `{}`, `<>`, `//`, `!!`
-* No spaces between `q*` functions and delimiters
+* No spaces between `q*` functions and delimiters: `q <foo>` will not work, only `q<foo>`
 * All optional filehandle functions (`print` et. al.) use braces for filehandles: `print {$fh} ...`
-* Indirect object notation is not allowed (`print STDERR ...` and `print {$fh} ...` are supported)
-* Barewords (other than `STDIN`, `STDOUT`, and `STDERR`) and class names are not allowed unless keywords
+* Indirect object notation is not allowed
+  * `print STDERR ...` and `print {$fh} ...` are supported
+* Barewords filehandles (other than `STDIN`, `STDOUT`, and `STDERR`) are not allowed
 * Subroutines *must* use parenthesis: `foo($bar)`, not `foo $bar`
-* Prototypes are parsed but do not change the parsing rules: `first( sub {...}, @foo )`
+* Prototypes are parsed but do not change the parsing rules: `first( sub {...}, @foo )`, not `first {...}, @foo`
   * We have an open GH issue for grammars introduced by users
 * `Foo->bar()` will only refer to the class `Foo`, never to function `Foo()` - see above on subroutines requiring parenthesis
 * Top-level statements cannot be ambiguous braces, only blocks:
   * `foo() { {} }` - block
   * `foo() { +{} }` - hashref
-  * `foo() { return {} } - hashref
-* `_` in file ops is not recognized
+  * `foo() { return {} }` - hashref
+* `_` in file ops is not supported
 * No stringy `eval`
 * No stringy `split`
 * `given`/`when`/`default` are not supported
+* Prototypes must be declared with `:prototype(...)`
+* Parenthesis in subroutine declaration are considered subroutine signatures
+* Signatures cannto have placeholders, only named variables
