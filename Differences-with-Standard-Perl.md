@@ -35,4 +35,3 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 * `given`/`when`/`default` are not supported
 * Prototypes must be declared with `:prototype(...)`
 * Parenthesis in subroutine declaration are considered subroutine signatures
-* Signatures cannto have placeholders, only named variables
