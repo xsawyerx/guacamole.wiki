@@ -8,7 +8,9 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 * `use` version numbers only support `v? ( [0-9]{1,3} \. )? ( [0-9]{1,3} \. )? [0-9]{1,3}`
   * No spaces allows in version numbers
 * No nested delimiters in `q*` functions: `q( () )` or `qw< <...> >` will not work
-* Delimiters for `q*` functions are: `()`, `[]`, `{}`, `<>`, `//`, `!!`
+* Only recognized delimiters are: `()`, `[]`, `{}`, `<>`, `//`, `!!`
+  * This includes all `q*` functions: `q`, `qq`, `qw`, `qx`, `qr`
+  * This includes regexes: `//`, `m//`, `s///`, `tr///`, `y//`, `split //`
 * No spaces between `q*` functions and delimiters: `q <foo>` will not work, only `q<foo>`
 * All optional filehandle functions (`print` et. al.) use braces for filehandles: `print {$fh} ...`
 * Indirect object notation is not allowed
