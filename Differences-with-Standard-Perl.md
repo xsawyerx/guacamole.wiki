@@ -5,6 +5,11 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 * Every piece of code can only be parsed in one single way - no ambiguity
 * No HEREDOCs
 * No inline POD (at least for now)
+* Interpolation of quoted strings is not uniquely understood
+  * The complete value is returned even if it includes stuff like `@{[ free_form_code() ]}`
+  * This might change in the future
+* `qw<>` values are not split at the moment
+  * They might be in the future, for convenience's sake
 * `use` version numbers only support `v? ( [0-9]{1,3} \. )? ( [0-9]{1,3} \. )? [0-9]{1,3}`
   * No spaces allows in version numbers
 * No nested delimiters in `q*` functions: `q( () )` or `qw< <...> >` will not work
