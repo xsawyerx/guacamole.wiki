@@ -22,7 +22,7 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
   * `print STDERR ...` and `print {$fh} ...` are supported
 * Barewords filehandles (other than `STDIN`, `STDOUT`, and `STDERR`) are not allowed
 * Subroutines *must* use parenthesis: `foo($bar)`, not `foo $bar`
-* Prototypes are parsed but do not change the parsing rules: `first( sub {...}, @foo )`, not `first {...}, @foo`
+* Prototypes are parsed but do not change the parsing rules: `first( sub {...}, @foo )`, not `first {...} @foo`
   * We have an open GH issue for grammars introduced by users
 * `Foo->bar()` will only refer to the class `Foo`, never to function `Foo()` - see above on subroutines requiring parenthesis
 * Top-level statements cannot be ambiguous braces, only blocks:
