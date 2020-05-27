@@ -5,7 +5,7 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 * Every piece of code can only be parsed in one single way - no ambiguity
 * No HEREDOCs
 * No inline POD (at least for now)
-* Interpolation of quoted strings is not uniquely understood
+* The AST doesn't provide extra data when you interpolate inside strings
   * The complete value is returned even if it includes stuff like `@{[ free_form_code() ]}`
   * This might change in the future
 * `qw<>` values are not split at the moment
@@ -17,6 +17,7 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
   * This includes all `q*` functions: `q`, `qq`, `qw`, `qx`, `qr`
   * This includes regexes: `//`, `m//`, `s///`, `tr///`, `y//`, `split //`
 * No spaces between `q*` functions and delimiters: `q <foo>` will not work, only `q<foo>`
+* Hash keys do not auto-quote. `$hash{'key'}`, not `$hash{key}`
 * All optional filehandle functions (`print` et. al.) use braces for filehandles: `print {$fh} ...`
 * Indirect object notation is not allowed
   * `print STDERR ...` and `print {$fh} ...` are supported
