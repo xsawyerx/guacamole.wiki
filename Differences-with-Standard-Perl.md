@@ -37,3 +37,4 @@ This lists all the stuff that perl might support but Standard Perl doesn't:
 * Prototypes must be declared with `:prototype(...)`
 * Parenthesis in subroutine declaration are considered subroutine signatures
 * Subroutine signatures do not support placeholder (unnamed) variables, at least for now
+* Namespaces cannot end with double colon, so `Foo::->bar()` will not work
