@@ -46,7 +46,6 @@ Key differences:
   * `foo() { return {} }` - hashref
 * `_` in file ops is not supported
 * No stringy `eval`
-* No stringy `split`
 * `given`/`when`/`default` are not supported
 * Namespaces cannot end with a double colon, so `Foo::->bar()` will not work
 * Prefixed dereferencing is only supported with braces
