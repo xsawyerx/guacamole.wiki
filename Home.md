@@ -4,7 +4,6 @@ Key differences:
 
 * Every piece of code can only be parsed in one single way - no ambiguity
 * No HEREDOCs
-* No inline POD is ignored (it has its own syntax)
 * The AST doesn't provide extra data when you interpolate inside strings
   * You receive the content of the quoted-string as-is
   * This means `"$foo"` will return `"$foo"` as a string, without telling you of any variables inside it
