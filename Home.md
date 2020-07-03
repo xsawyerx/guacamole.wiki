@@ -28,6 +28,7 @@ Key differences:
 * Barewords filehandles are not allowed
   * Except: `STDIN`, `STDOUT`, `STDERR`, `ARGV`, `ARGVOUT`, `DATA`
 * Subroutines *must* use parenthesis: `foo($bar)`, not `foo $bar`
+  * Methods are exempt from this. `Foo->bar` works, so does `Foo->bar->baz`.
 * Prototypes do not change the parsing rules: `first( sub {...}, @foo )`, not `first {...} @foo`
   * We have an open GH issue allowing users to extend the grammar
 * All subroutines are expected to be one of the following:
